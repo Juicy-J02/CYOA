@@ -93,12 +93,42 @@ func _open_game_over():
 func test_game_over_hides_retry_when_no_choice_was_made():
 	StoryManager.last_choice = {}
 	var screen = _open_game_over()
-	assert_false(screen.last_choice_button.visible)
+	assert_false(_shown(screen.last_choice_button))
 
 
 func test_game_over_offers_retry_after_a_choice():
 	StoryManager.last_choice = {"node_id": "sneak_out", "background": "", "characters": []}
 	var screen = _open_game_over()
-	assert_true(screen.last_choice_button.visible)
-	assert_true(screen.get_node("CenterContainer/VBoxContainer/ButtonContainer/RestartButton").visible)
-	assert_true(screen.get_node("CenterContainer/VBoxContainer/ButtonContainer/ExitButton").visible)
+	assert_true(_shown(screen.last_choice_button))
+	assert_true(_shown(screen.get_node("%RestartButton")))
+	assert_true(_shown(screen.get_node("%ExitButton")))
+
+
+# --- Restart confirmation ------------------------------------------------------------
+# Starting over replaces the save, so both screens ask first when there's a save to lose.
+
+func test_new_game_with_a_save_asks_first():
+	SaveManager.save_game("zach_act1_scene1_1", "", [], {})
+	var screen = await _open_start()
+	screen._on_start_button_pressed()
+	assert_true(screen.confirm_dialog.visible, "New Game should ask before replacing a save")
+	assert_true(screen.confirm_dialog.cancel_button.has_focus(), "Cancel should start selected")
+	assert_true(SaveManager.has_save(), "Asking must not touch the save")
+
+
+func test_cancelling_new_game_keeps_the_save():
+	SaveManager.save_game("zach_act1_scene1_1", "", [], {})
+	var screen = await _open_start()
+	screen._on_start_button_pressed()
+	screen.confirm_dialog.cancel_button.pressed.emit()
+	assert_false(screen.confirm_dialog.visible)
+	assert_true(SaveManager.has_save())
+
+
+func test_game_over_restart_with_a_checkpoint_asks_first():
+	StoryManager.last_choice = {"node_id": "sneak_out", "background": "", "characters": []}
+	var screen = _open_game_over()
+	await wait_process_frames(1)
+	screen._on_restart_button_pressed()
+	assert_true(screen.confirm_dialog.visible, "Restart should ask while Retry Last Choice is offered")
+	assert_eq(screen.confirm_dialog.confirm_button.text, "Restart")

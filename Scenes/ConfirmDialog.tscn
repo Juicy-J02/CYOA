@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/confirmDialog.gd" id="1_dialog"]
+[ext_resource type="FontFile" uid="uid://di66s0to2adxy" path="res://Fonts/Cinzel-Bold.ttf" id="2_font"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("2_font")
+font_size = 34
+font_color = Color(0.93333334, 0.9019608, 0.83137256, 1)
+
+[node name="ConfirmDialog" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dialog")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0023115394, 0.03, 0.07, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Box" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_type_variation = &"DialogPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Center/Box"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="DialogTitle" type="Label" parent="Center/Box/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Are you sure?"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="Divider" type="ColorRect" parent="Center/Box/VBox"]
+custom_minimum_size = Vector2(80, 3)
+layout_mode = 2
+size_flags_horizontal = 0
+color = Color(0.6313726, 0.44313726, 0.2, 1)
+
+[node name="DialogBody" type="Label" parent="Center/Box/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 0)
+modulate = Color(1, 1, 1, 0.8)
+layout_mode = 2
+text = "Details."
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="Center/Box/VBox"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="Items" type="VBoxContainer" parent="Center/Box/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="ConfirmRow" type="HBoxContainer" parent="Center/Box/VBox/Items"]
+layout_mode = 2
+
+[node name="Marker" type="Label" parent="Center/Box/VBox/Items/ConfirmRow"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_type_variation = &"MenuMarker"
+theme_override_font_sizes/font_size = 32
+
+[node name="ConfirmButton" type="Button" parent="Center/Box/VBox/Items/ConfirmRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MenuTextButton"
+theme_override_font_sizes/font_size = 32
+text = "Confirm"
+
+[node name="CancelRow" type="HBoxContainer" parent="Center/Box/VBox/Items"]
+layout_mode = 2
+
+[node name="Marker" type="Label" parent="Center/Box/VBox/Items/CancelRow"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_type_variation = &"MenuMarker"
+theme_override_font_sizes/font_size = 32
+
+[node name="CancelButton" type="Button" parent="Center/Box/VBox/Items/CancelRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MenuTextButton"
+theme_override_font_sizes/font_size = 32
+text = "Cancel"
