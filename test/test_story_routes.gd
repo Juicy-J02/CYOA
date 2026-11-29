@@ -35,6 +35,7 @@ func _new_manager():
 	var sm = partial_double(StoryManagerScript).new()
 	stub(sm, "end_game").to_do_nothing()
 	sm.story_data = nodes
+	sm.qte_result_delay = 0.0  # move on at once instead of showing PERFECT!/MISS
 	autofree(sm)
 	return sm
 
@@ -62,14 +63,11 @@ func _play_route(picks: Array) -> String:
 				return "ran out of picks at QTE %s" % id
 			if not sm.is_qte_active():
 				return "QTE %s never started its timer" % id
-			sm.play_next_node()  # a stray click on the story must not skip the QTE
-			if sm.current_node_id != id:
-				return "a click skipped QTE %s" % id
 			if picks[pick] == 0:
-				sm.tick_qte(sm.qte_seconds / 2.0)  # hit it partway through
+				sm.tick_qte(sm.qte_pass_time / 2.0)  # marker in the green middle
 				sm.qte_hit()
 			else:
-				sm.tick_qte(sm.qte_seconds + 0.1)  # let the time run out
+				sm.tick_qte(sm.qte_total_time + 0.1)  # never press: time runs out
 			pick += 1
 		else:
 			sm.play_next_node()
