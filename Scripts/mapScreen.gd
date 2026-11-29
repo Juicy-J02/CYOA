@@ -17,6 +17,7 @@ const EDGE = 16  # space around the whole map
 const LINE_COLOR = Color(0.75, 0.54, 0.26)
 const LINE_WIDTH = 3.0
 const DIM = Color(1, 1, 1, 0.42)
+const BACKGROUND = Color(0.0023115394, 0.09450216, 0.1862413)  # matches the Background node
 
 @onready var count_label = $Margin/VBox/Header/CountLabel
 @onready var scroll = $Margin/VBox/Scroll
@@ -29,6 +30,7 @@ var children = {}      # card id -> [[option index, target card id], ...] for op
 var loops = {}         # "card id>option index" -> true for options that come back to their own choice
 var bar_x = {}         # card id -> x of the upright its lines branch from, halfway into the gap
 var empty_hint = null  # shown next to Start before anything has been found
+var far_endings = {}   # endings moved outside the map (see move_far_endings_outside)
 
 func _ready():
 	map = StoryMap.build(StoryData.story_data, START_ID)
@@ -172,6 +174,7 @@ func layout():
 	branch_length("start", {}, length)
 	var taken = {}  # column -> [[top, bottom], ...] already used by cards
 	place_rows("start", -cards["start"].size.y / 2, depth, column_x, taken, length, {})
+	move_far_endings_outside(depth)
 
 	# The center line is y = 0, so cards can be above it; move everything below the top edge.
 	var top = INF
@@ -197,6 +200,49 @@ func layout():
 		empty_hint.position = start.position + Vector2(start.size.x + 30, (start.size.y - hint_size.y) / 2)
 		size_needed.x = max(size_needed.x, empty_hint.position.x + hint_size.x + EDGE)
 	canvas.custom_minimum_size = size_needed
+
+# An ending that several choices lead to from far back (like a fail ending every step of a
+# fight can lead to) would have its lines run straight across the cards in between. Those
+# endings move above or below the whole map instead, on the side their lines come from, so the
+# lines climb up (or down) through the gaps between columns and run along the outside.
+func move_far_endings_outside(depth):
+	var sources = {}  # ending card id -> [line height of each option leading to it]
+	for id in children:
+		for pair in children[id]:
+			var target = pair[1]
+			if not cards.has(target) or not children.get(target, []).is_empty():
+				continue
+			if depth.get(target, 0) - depth.get(id, 0) > 1:
+				if not sources.has(target):
+					sources[target] = []
+				sources[target].append(cards[id].position.y + exit_offset(id, pair[0]))
+	far_endings = sources
+	if sources.is_empty():
+		return
+
+	var top = INF
+	var bottom = -INF
+	for id in cards:
+		if not sources.has(id):
+			top = min(top, cards[id].position.y)
+			bottom = max(bottom, cards[id].position.y + cards[id].size.y)
+	var middle = (top + bottom) / 2
+
+	# Several of them on one side stack outward, so they never overlap.
+	var next_above = top - ROW_GAP * 2
+	var next_below = bottom + ROW_GAP * 2
+	for id in sources:
+		var average = 0.0
+		for y in sources[id]:
+			average += y
+		average /= sources[id].size()
+		var card = cards[id]
+		if average <= middle:
+			card.position.y = next_above - card.size.y
+			next_above = card.position.y - ROW_GAP
+		else:
+			card.position.y = next_below
+			next_below = card.position.y + card.size.y + ROW_GAP
 
 func place_depth(id, d, on_path, depth):
 	if id == "" or on_path.has(id) or depth.get(id, -1) >= d:
@@ -309,6 +355,8 @@ func draw_lines():
 	# The canvas can draw once before layout() has run; there are no lines to draw yet.
 	if bar_x.is_empty():
 		return
+	var far_paths = []
+	var near_paths = []
 	for id in children:
 		# Options of one card that lead to the same place share an entry point, so their
 		# lines join on the upright instead of entering side by side.
@@ -323,7 +371,17 @@ func draw_lines():
 				entries[pair[1]] = entry_y(target, from.y)
 			var to = Vector2(target.position.x, entries[pair[1]])
 			var path = [from, to] if is_equal_approx(from.y, to.y) else [from, Vector2(bar_x[id], from.y), Vector2(bar_x[id], to.y), to]
-			draw_path(path, LINE_COLOR, LINE_WIDTH)
+			(far_paths if far_endings.has(pair[1]) else near_paths).append(path)
+
+	# Lines to the endings outside the map go first. The other lines are drawn over them with
+	# a strip of background around each, so where they cross, the outside line visibly passes
+	# underneath instead of looking like a junction.
+	for path in far_paths:
+		draw_path(path, LINE_COLOR, LINE_WIDTH)
+	for path in near_paths:
+		draw_path(path, BACKGROUND, LINE_WIDTH + 8)
+	for path in near_paths:
+		draw_path(path, LINE_COLOR, LINE_WIDTH)
 
 func draw_path(points, color, width):
 	for i in points.size() - 1:
