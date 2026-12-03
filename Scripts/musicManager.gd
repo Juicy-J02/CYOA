@@ -4,7 +4,7 @@ extends Node
 #
 # A story entry starts a track with "music": "The Scar.mp3" (a file in Assets/Music). The track
 # keeps playing until another entry names a different one, so writers only mark the spots where
-# the music changes. Asking for the track that's already playing does nothing, so it never
+# the music changes. "music": "" fades to silence (the intro uses this). Asking for the track that's already playing does nothing, so it never
 # restarts mid-song. Tracks loop, except the short ones listed in play_once.
 
 const MUSIC_DIR = "res://Assets/Music/"
@@ -77,10 +77,13 @@ func fade(fade_in, fade_out):
 			fade_out.stop()
 			fade_out.volume_db = SILENT_DB
 		return
+	var fading_out = fade_out != null and fade_out != fade_in and fade_out.playing
+	if fade_in == null and not fading_out:
+		return  # already silent: nothing to fade
 	fade_tween = create_tween().set_parallel(true)
 	if fade_in:
 		fade_in.volume_db = SILENT_DB
 		fade_tween.tween_property(fade_in, "volume_db", volume_db, fade_seconds)
-	if fade_out and fade_out != fade_in and fade_out.playing:
+	if fading_out:
 		fade_tween.tween_property(fade_out, "volume_db", SILENT_DB, fade_seconds)
 		fade_tween.chain().tween_callback(fade_out.stop)

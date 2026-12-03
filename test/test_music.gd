@@ -19,6 +19,7 @@ const FAKE_STORY := {
 	]},
 	"left": {"type": "dialogue", "speaker": "", "text": "New song.", "music": B, "next": "the_end"},
 	"right": {"type": "dialogue", "speaker": "", "text": "Same song.", "next": "the_end"},
+	"quiet": {"type": "dialogue", "speaker": "", "text": "Silence.", "music": "", "next": "the_end"},
 	"the_end": {"type": "end_game"},
 }
 
@@ -195,3 +196,42 @@ func test_ending_checkpoint_keeps_the_choices_music():
 	var save = SaveManager.load_game()
 	assert_true(save.checkpoint)
 	assert_eq(save.music, A)
+
+
+func test_an_empty_music_cue_means_silence():
+	sm.start_story("start")
+	sm.play_node("quiet")
+	assert_eq(sm.current_music, "")
+	assert_false(MusicManager.is_playing())
+
+
+func test_continue_into_a_silent_part_stops_the_menu_music():
+	sm.play_node("quiet")
+	var save = SaveManager.load_game()
+	MusicManager.play(MusicManager.menu_track)
+	var fresh = partial_double(StoryManagerScript).new()
+	stub(fresh, "end_game").to_do_nothing()
+	fresh.story_data = FAKE_STORY.duplicate(true)
+	autofree(fresh)
+	fresh.continue_story(save)
+	assert_false(MusicManager.is_playing())
+
+
+func test_new_game_fades_out_the_menu_music():
+	# The real story: the intro is silent, then Hanging Out starts with the friends.
+	MusicManager.play(MusicManager.menu_track)
+	var real = partial_double(StoryManagerScript).new()
+	stub(real, "end_game").to_do_nothing()
+	autofree(real)
+	real.start_story("act1_scene1_background")
+	assert_false(MusicManager.is_playing(), "Intro should be silent")
+
+
+func test_asking_for_silence_when_already_silent_is_fine():
+	# The silent intro does this right after a fade has finished; it must not log errors.
+	MusicManager.fade_seconds = 0.2
+	MusicManager.stop()
+	MusicManager.play("")
+	MusicManager.stop()
+	await wait_process_frames(3)  # Godot reports an empty fade on the next frame
+	assert_false(MusicManager.is_playing())

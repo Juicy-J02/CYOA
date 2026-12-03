@@ -7,7 +7,7 @@ static func get_nodes() -> Dictionary:
 	"act1_scene1_background": {
 		"type": "background",
 		"background": "res://Assets/Backgrounds/House.jpg",
-		"music": "Main Menu.mp3",
+		"music": "",
 		"next": "zach_act1_scene1_0"
 	},
 	

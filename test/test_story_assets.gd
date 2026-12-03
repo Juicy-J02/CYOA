@@ -87,8 +87,8 @@ func test_every_music_cue_has_a_file():
 	# "music" can sit on any entry; each one must name a file in Assets/Music.
 	var problems := []
 	for id in nodes:
-		if not nodes[id].has("music"):
-			continue
+		if not nodes[id].has("music") or nodes[id]["music"] == "":
+			continue  # "" means silence
 		var path: String = MusicManager.MUSIC_DIR + str(nodes[id]["music"])
 		if not ResourceLoader.exists(path):
 			problems.append("%s: no music file '%s'" % [id, path])
@@ -101,8 +101,11 @@ func test_menu_music_exists():
 	assert_true(ResourceLoader.exists(MusicManager.MUSIC_DIR + MusicManager.menu_track))
 
 
-func test_the_story_starts_with_music():
-	assert_true(nodes[H.START_ID].has("music"), "The first entry should start a track")
+func test_the_story_says_what_plays_at_the_start():
+	# The script's intro is "(MUSIC: none)", so the first entry has "music": "" to fade out
+	# the menu music. Without a "music" field the menu track would keep playing.
+	assert_true(nodes[H.START_ID].has("music"), "The first entry should set the music (\"\" for silence)")
+	assert_eq(nodes[H.START_ID].get("music"), "", "The script says no music in the intro")
 
 
 func test_lists_music_files_nothing_uses():

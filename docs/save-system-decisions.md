@@ -171,6 +171,7 @@ Nothing extra is saved, because the story already autosaved at the current line,
    A QTE saves like a choice, so Retry Last Choice brings back a missed one.
 7. **Changing the music?** Add `"music": "File Name.mp3"` (a file in `Assets/Music`) to the entry where the song should
    change. It keeps playing until another entry names a different track, so only mark the changes. Any entry type works.
+   `"music": ""` fades to silence (the intro uses it, since the script says "MUSIC: none" there).
 
 ## Music
 
@@ -180,6 +181,19 @@ Nothing extra is saved, because the story already autosaved at the current line,
 - **Asking for the track that's already playing does nothing**, so a song never restarts mid-way (e.g. going from the
   start screen to the Story Map, or the intro, which also uses Main Menu).
 - **Saves keep the music.** StoryManager tracks `current_music`, the save stores it, and Continue and Retry Last Choice
-  start it again. Older saves without music still load; the menu music keeps playing until the next cue.
+  start it again, or stay silent if the save was made in a silent part. Older saves without music still load.
 - **A typo in a `"music"` field** logs a warning and keeps the current song instead of stopping the game.
   `test_story_assets.gd` catches it before a merge.
+
+## Volume control
+
+`VolumeControl` (autoload, `Scripts/volumeControl.gd`) puts a round speaker button in the top-right corner of every
+screen. Clicking it opens a small panel with a slider (drag it, or use the mouse wheel or arrow keys). It sets the
+**Master** audio bus, so it covers all sound, and the setting is saved in `user://settings.cfg`.
+- **Clicks on the button or panel never advance the story or count as a QTE try.** `inputManager.gd` asks
+  `VolumeControl.takes_click(position)` before every story click. Clicking anywhere else while the panel is open just
+  closes it. Escape closes it too, before the screen sees the key.
+- **The button never takes keyboard focus**, so Space/Enter still work for the story, menus and QTEs.
+- **A screen with something in its top-right corner** should leave room for the button:
+  `VolumeControl.reserved_width(right_margin)` gives the width (the Story Map's header uses it).
+- **Settings** at the top of the script: `default_volume` (80%) and `wheel_step` (5%). Colors match `mainTheme.tres`.

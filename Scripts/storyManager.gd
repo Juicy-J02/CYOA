@@ -82,11 +82,9 @@ func continue_story(save):
 	# A save carries its last choice; a retried choice doesn't, and re-records itself below.
 	last_choice = save.get("last_choice", {})
 	background_request.emit(current_background)
-	# Saves made before music was added have none; the menu music then keeps playing until
-	# the story reaches its next track.
+	# "" means silence (e.g. the intro), so the menu music stops when the story resumes there.
 	current_music = save.get("music", "")
-	if current_music != "":
-		MusicManager.play(current_music)
+	MusicManager.play(current_music)
 
 	for character in save.characters:
 		# Skip art that was renamed or removed since the save was made.
