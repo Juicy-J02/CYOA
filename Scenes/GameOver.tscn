@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ch2dcp5t8i1c3" path="res://Scripts/gameOver.gd" id="1_k52d1"]
 [ext_resource type="FontFile" uid="uid://di66s0to2adxy" path="res://Fonts/Cinzel-Bold.ttf" id="1_m5628"]
+[ext_resource type="PackedScene" path="res://Scenes/ConfirmDialog.tscn" id="2_confirm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_k52d1"]
 font = ExtResource("1_m5628")
@@ -47,26 +48,53 @@ horizontal_alignment = 1
 [node name="ButtonContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1219637360]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 10
+theme_override_constants/separation = 4
 
-[node name="LastChoiceButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonContainer"]
+[node name="LastChoiceRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer/ButtonContainer"]
 layout_mode = 2
-theme_type_variation = &"MainMenuButton"
-theme_override_font_sizes/font_size = 34
+
+[node name="Marker" type="Label" parent="CenterContainer/VBoxContainer/ButtonContainer/LastChoiceRow"]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+theme_type_variation = &"MenuMarker"
+
+[node name="LastChoiceButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonContainer/LastChoiceRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MenuTextButton"
 text = "Retry Last Choice"
 
-[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonContainer" unique_id=1088947662]
+[node name="RestartRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer/ButtonContainer"]
 layout_mode = 2
-theme_type_variation = &"MainMenuButton"
-theme_override_font_sizes/font_size = 34
+
+[node name="Marker" type="Label" parent="CenterContainer/VBoxContainer/ButtonContainer/RestartRow"]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+theme_type_variation = &"MenuMarker"
+
+[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonContainer/RestartRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MenuTextButton"
 text = "Restart from Beginning"
 
-[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonContainer"]
+[node name="ExitRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer/ButtonContainer"]
 layout_mode = 2
-theme_type_variation = &"MainMenuButton"
-theme_override_font_sizes/font_size = 34
+
+[node name="Marker" type="Label" parent="CenterContainer/VBoxContainer/ButtonContainer/ExitRow"]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+theme_type_variation = &"MenuMarker"
+
+[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonContainer/ExitRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MenuTextButton"
 text = "Main Menu"
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonContainer/LastChoiceButton" to="." method="_on_last_choice_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonContainer/RestartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[node name="ConfirmDialog" parent="." instance=ExtResource("2_confirm")]
+layout_mode = 1
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonContainer/LastChoiceRow/LastChoiceButton" to="." method="_on_last_choice_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonContainer/RestartRow/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonContainer/ExitRow/ExitButton" to="." method="_on_exit_button_pressed"]

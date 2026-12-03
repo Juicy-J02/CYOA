@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cua8yi60dxo65" path="res://Scripts/startScreen.gd" id="1_0on6r"]
 [ext_resource type="FontFile" uid="uid://di66s0to2adxy" path="res://Fonts/Cinzel-Bold.ttf" id="1_ko4ly"]
 [ext_resource type="Texture2D" uid="uid://dhx54u41m63b2" path="res://Assets/Scenes/statue.png" id="2_statue"]
+[ext_resource type="PackedScene" path="res://Scenes/ConfirmDialog.tscn" id="3_confirm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vau3p"]
 font = ExtResource("1_ko4ly")
@@ -140,6 +141,9 @@ modulate = Color(1, 1, 1, 0.7)
 layout_mode = 2
 theme_type_variation = &"MenuTextButton"
 text = "Quit"
+
+[node name="ConfirmDialog" parent="." instance=ExtResource("3_confirm")]
+layout_mode = 1
 
 [connection signal="pressed" from="Split/MenuSide/Menu/Items/ContinueRow/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="Split/MenuSide/Menu/Items/StartRow/StartButton" to="." method="_on_start_button_pressed"]

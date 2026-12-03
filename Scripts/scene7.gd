@@ -1,7 +1,8 @@
 class_name Scene7
 extends RefCounted
 
-# Act 3: fighting the Dragon (o) or freeing it (b). QTE timing is StoryManager.qte_seconds.
+# Act 3: fighting the Dragon (o) or freeing it (b). QTE timing is set in StoryManager (qte_sweep_seconds etc.);
+# "difficulty" makes a QTE faster with smaller zones, so each fight gets harder as it goes.
 static func get_nodes() -> Dictionary:
 	return {
 	"act3_scene1_ueo_background": {
@@ -31,6 +32,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ueo_qte_shoot": {
 		"type": "qte",
 		"map": "Fight: Shoot",
+		"difficulty": 0,
 		"prompt": "SHOOT",
 		"next": "act3_scene1_ueo_qte_shoot_hit",
 		"fail": "act3_scene3_fail_background"
@@ -67,6 +69,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ueo_qte_block": {
 		"type": "qte",
 		"map": "Fight: Block",
+		"difficulty": 1,
 		"prompt": "BLOCK",
 		"next": "act3_scene1_ueo_qte_block_hit",
 		"fail": "act3_scene3_fail_background"
@@ -103,6 +106,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ueo_qte_stab_1": {
 		"type": "qte",
 		"map": "Fight: Stab 1",
+		"difficulty": 2,
 		"prompt": "STAB",
 		"next": "act3_scene1_ueo_qte_stab_1_hit",
 		"fail": "act3_scene3_fail_background"
@@ -125,6 +129,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ueo_qte_stab_2": {
 		"type": "qte",
 		"map": "Fight: Stab 2",
+		"difficulty": 3,
 		"prompt": "STAB",
 		"next": "act3_scene1_ueo_qte_stab_2_hit",
 		"fail": "act3_scene3_fail_background"
@@ -147,6 +152,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ueo_qte_stab_3": {
 		"type": "qte",
 		"map": "Fight: Stab 3",
+		"difficulty": 4,
 		"prompt": "STAB",
 		"next": "act3_scene1_ueo_qte_stab_3_hit",
 		"fail": "act3_scene3_fail_background"
@@ -169,6 +175,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ueo_qte_stab_4": {
 		"type": "qte",
 		"map": "Fight: Stab 4",
+		"difficulty": 5,
 		"prompt": "STAB",
 		"next": "act3_scene1_ueo_qte_stab_4_hit",
 		"fail": "act3_scene3_fail_background"
@@ -240,6 +247,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_ueb_qte_shoot": {
 		"type": "qte",
 		"map": "Chase: Shoot",
+		"difficulty": 0,
 		"prompt": "SHOOT",
 		"next": "act3_scene2_ueb_qte_shoot_hit",
 		"fail": "act3_scene3_caught_background"
@@ -262,6 +270,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_ueb_qte_swerve_1": {
 		"type": "qte",
 		"map": "Chase: Swerve 1",
+		"difficulty": 1,
 		"prompt": "SWERVE",
 		"next": "act3_scene2_ueb_qte_swerve_1_hit",
 		"fail": "act3_scene3_caught_background"
@@ -298,6 +307,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_ueb_qte_block": {
 		"type": "qte",
 		"map": "Chase: Block",
+		"difficulty": 2,
 		"prompt": "BLOCK",
 		"next": "act3_scene2_ueb_qte_block_hit",
 		"fail": "act3_scene3_caught_background"
@@ -320,6 +330,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_ueb_qte_swerve_2": {
 		"type": "qte",
 		"map": "Chase: Swerve 2",
+		"difficulty": 3,
 		"prompt": "SWERVE",
 		"next": "act3_scene2_ueb_qte_swerve_2_hit",
 		"fail": "act3_scene3_caught_background"
@@ -356,6 +367,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_ueb_qte_blast": {
 		"type": "qte",
 		"map": "Chase: Blast",
+		"difficulty": 4,
 		"prompt": "BLAST",
 		"next": "act3_scene2_ueb_qte_blast_hit",
 		"fail": "act3_scene3_caught_background"
@@ -423,6 +435,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_heo_qte_shoot": {
 		"type": "qte",
 		"map": "Fight: Shoot",
+		"difficulty": 0,
 		"prompt": "SHOOT",
 		"next": "act3_scene1_heo_qte_shoot_hit",
 		"fail": "act3_scene3_fail_background"
@@ -459,6 +472,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_heo_qte_block": {
 		"type": "qte",
 		"map": "Fight: Block",
+		"difficulty": 1,
 		"prompt": "BLOCK",
 		"next": "act3_scene1_heo_qte_block_hit",
 		"fail": "act3_scene3_fail_background"
@@ -495,6 +509,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_heo_qte_stab_1": {
 		"type": "qte",
 		"map": "Fight: Stab 1",
+		"difficulty": 2,
 		"prompt": "STAB",
 		"next": "act3_scene1_heo_qte_stab_1_hit",
 		"fail": "act3_scene3_fail_background"
@@ -517,6 +532,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_heo_qte_stab_2": {
 		"type": "qte",
 		"map": "Fight: Stab 2",
+		"difficulty": 3,
 		"prompt": "STAB",
 		"next": "act3_scene1_heo_qte_stab_2_hit",
 		"fail": "act3_scene3_fail_background"
@@ -539,6 +555,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_heo_qte_stab_3": {
 		"type": "qte",
 		"map": "Fight: Stab 3",
+		"difficulty": 4,
 		"prompt": "STAB",
 		"next": "act3_scene1_heo_qte_stab_3_hit",
 		"fail": "act3_scene3_fail_background"
@@ -561,6 +578,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_heo_qte_stab_4": {
 		"type": "qte",
 		"map": "Fight: Stab 4",
+		"difficulty": 5,
 		"prompt": "STAB",
 		"next": "act3_scene1_heo_qte_stab_4_hit",
 		"fail": "act3_scene3_fail_background"
@@ -632,6 +650,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_heb_qte_shoot": {
 		"type": "qte",
 		"map": "Chase: Shoot",
+		"difficulty": 0,
 		"prompt": "SHOOT",
 		"next": "act3_scene2_heb_qte_shoot_hit",
 		"fail": "act3_scene3_caught_background"
@@ -647,6 +666,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_heb_qte_swerve_1": {
 		"type": "qte",
 		"map": "Chase: Swerve 1",
+		"difficulty": 1,
 		"prompt": "SWERVE",
 		"next": "act3_scene2_heb_qte_swerve_1_hit",
 		"fail": "act3_scene3_caught_background"
@@ -683,6 +703,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_heb_qte_block": {
 		"type": "qte",
 		"map": "Chase: Block",
+		"difficulty": 2,
 		"prompt": "BLOCK",
 		"next": "act3_scene2_heb_qte_block_hit",
 		"fail": "act3_scene3_caught_background"
@@ -705,6 +726,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_heb_qte_swerve_2": {
 		"type": "qte",
 		"map": "Chase: Swerve 2",
+		"difficulty": 3,
 		"prompt": "SWERVE",
 		"next": "act3_scene2_heb_qte_swerve_2_hit",
 		"fail": "act3_scene3_caught_background"
@@ -741,6 +763,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_heb_qte_blast": {
 		"type": "qte",
 		"map": "Chase: Blast",
+		"difficulty": 4,
 		"prompt": "BLAST",
 		"next": "act3_scene2_heb_qte_blast_hit",
 		"fail": "act3_scene3_caught_background"
@@ -808,6 +831,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ufo_qte_shoot": {
 		"type": "qte",
 		"map": "Fight: Shoot",
+		"difficulty": 0,
 		"prompt": "SHOOT",
 		"next": "act3_scene1_ufo_qte_shoot_hit",
 		"fail": "act3_scene3_fail_background"
@@ -844,6 +868,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ufo_qte_block": {
 		"type": "qte",
 		"map": "Fight: Block",
+		"difficulty": 1,
 		"prompt": "BLOCK",
 		"next": "act3_scene1_ufo_qte_block_hit",
 		"fail": "act3_scene3_fail_background"
@@ -880,6 +905,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ufo_qte_stab_1": {
 		"type": "qte",
 		"map": "Fight: Stab 1",
+		"difficulty": 2,
 		"prompt": "STAB",
 		"next": "act3_scene1_ufo_qte_stab_1_hit",
 		"fail": "act3_scene3_fail_background"
@@ -902,6 +928,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ufo_qte_stab_2": {
 		"type": "qte",
 		"map": "Fight: Stab 2",
+		"difficulty": 3,
 		"prompt": "STAB",
 		"next": "act3_scene1_ufo_qte_stab_2_hit",
 		"fail": "act3_scene3_fail_background"
@@ -924,6 +951,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ufo_qte_stab_3": {
 		"type": "qte",
 		"map": "Fight: Stab 3",
+		"difficulty": 4,
 		"prompt": "STAB",
 		"next": "act3_scene1_ufo_qte_stab_3_hit",
 		"fail": "act3_scene3_fail_background"
@@ -946,6 +974,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ufo_qte_stab_4": {
 		"type": "qte",
 		"map": "Fight: Stab 4",
+		"difficulty": 5,
 		"prompt": "STAB",
 		"next": "act3_scene1_ufo_qte_stab_4_hit",
 		"fail": "act3_scene3_fail_background"
@@ -1017,6 +1046,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_ufb_qte_shoot": {
 		"type": "qte",
 		"map": "Chase: Shoot",
+		"difficulty": 0,
 		"prompt": "SHOOT",
 		"next": "act3_scene2_ufb_qte_shoot_hit",
 		"fail": "act3_scene3_caught_background"
@@ -1039,6 +1069,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_ufb_qte_swerve_1": {
 		"type": "qte",
 		"map": "Chase: Swerve 1",
+		"difficulty": 1,
 		"prompt": "SWERVE",
 		"next": "act3_scene2_ufb_qte_swerve_1_hit",
 		"fail": "act3_scene3_caught_background"
@@ -1075,6 +1106,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_ufb_qte_block": {
 		"type": "qte",
 		"map": "Chase: Block",
+		"difficulty": 2,
 		"prompt": "BLOCK",
 		"next": "act3_scene2_ufb_qte_block_hit",
 		"fail": "act3_scene3_caught_background"
@@ -1090,6 +1122,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_ufb_qte_swerve_2": {
 		"type": "qte",
 		"map": "Chase: Swerve 2",
+		"difficulty": 3,
 		"prompt": "SWERVE",
 		"next": "act3_scene2_ufb_qte_swerve_2_hit",
 		"fail": "act3_scene3_caught_background"
@@ -1126,6 +1159,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_ufb_qte_blast": {
 		"type": "qte",
 		"map": "Chase: Blast",
+		"difficulty": 4,
 		"prompt": "BLAST",
 		"next": "act3_scene2_ufb_qte_blast_hit",
 		"fail": "act3_scene3_caught_background"
@@ -1193,6 +1227,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_hfo_qte_shoot": {
 		"type": "qte",
 		"map": "Fight: Shoot",
+		"difficulty": 0,
 		"prompt": "SHOOT",
 		"next": "act3_scene1_hfo_qte_shoot_hit",
 		"fail": "act3_scene3_fail_background"
@@ -1229,6 +1264,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_hfo_qte_block": {
 		"type": "qte",
 		"map": "Fight: Block",
+		"difficulty": 1,
 		"prompt": "BLOCK",
 		"next": "act3_scene1_hfo_qte_block_hit",
 		"fail": "act3_scene3_fail_background"
@@ -1265,6 +1301,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_hfo_qte_stab_1": {
 		"type": "qte",
 		"map": "Fight: Stab 1",
+		"difficulty": 2,
 		"prompt": "STAB",
 		"next": "act3_scene1_hfo_qte_stab_1_hit",
 		"fail": "act3_scene3_fail_background"
@@ -1287,6 +1324,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_hfo_qte_stab_2": {
 		"type": "qte",
 		"map": "Fight: Stab 2",
+		"difficulty": 3,
 		"prompt": "STAB",
 		"next": "act3_scene1_hfo_qte_stab_2_hit",
 		"fail": "act3_scene3_fail_background"
@@ -1309,6 +1347,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_hfo_qte_stab_3": {
 		"type": "qte",
 		"map": "Fight: Stab 3",
+		"difficulty": 4,
 		"prompt": "STAB",
 		"next": "act3_scene1_hfo_qte_stab_3_hit",
 		"fail": "act3_scene3_fail_background"
@@ -1331,6 +1370,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_hfo_qte_stab_4": {
 		"type": "qte",
 		"map": "Fight: Stab 4",
+		"difficulty": 5,
 		"prompt": "STAB",
 		"next": "act3_scene1_hfo_qte_stab_4_hit",
 		"fail": "act3_scene3_fail_background"
@@ -1402,6 +1442,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_hfb_qte_shoot": {
 		"type": "qte",
 		"map": "Chase: Shoot",
+		"difficulty": 0,
 		"prompt": "SHOOT",
 		"next": "act3_scene2_hfb_qte_shoot_hit",
 		"fail": "act3_scene3_caught_background"
@@ -1417,6 +1458,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_hfb_qte_swerve_1": {
 		"type": "qte",
 		"map": "Chase: Swerve 1",
+		"difficulty": 1,
 		"prompt": "SWERVE",
 		"next": "act3_scene2_hfb_qte_swerve_1_hit",
 		"fail": "act3_scene3_caught_background"
@@ -1453,6 +1495,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_hfb_qte_block": {
 		"type": "qte",
 		"map": "Chase: Block",
+		"difficulty": 2,
 		"prompt": "BLOCK",
 		"next": "act3_scene2_hfb_qte_block_hit",
 		"fail": "act3_scene3_caught_background"
@@ -1468,6 +1511,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_hfb_qte_swerve_2": {
 		"type": "qte",
 		"map": "Chase: Swerve 2",
+		"difficulty": 3,
 		"prompt": "SWERVE",
 		"next": "act3_scene2_hfb_qte_swerve_2_hit",
 		"fail": "act3_scene3_caught_background"
@@ -1504,6 +1548,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_hfb_qte_blast": {
 		"type": "qte",
 		"map": "Chase: Blast",
+		"difficulty": 4,
 		"prompt": "BLAST",
 		"next": "act3_scene2_hfb_qte_blast_hit",
 		"fail": "act3_scene3_caught_background"
