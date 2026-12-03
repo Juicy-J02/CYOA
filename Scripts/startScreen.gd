@@ -12,6 +12,7 @@ extends Control
 @onready var confirm_dialog = $ConfirmDialog
 
 func _ready():
+	MusicManager.play(MusicManager.menu_track)
 	# load_game() returns {} for a missing or unreadable save, so a damaged file just hides Continue.
 	var save = SaveManager.load_game()
 	MenuRows.set_shown(continue_button, not save.is_empty())

@@ -132,3 +132,9 @@ func test_game_over_restart_with_a_checkpoint_asks_first():
 	screen._on_restart_button_pressed()
 	assert_true(screen.confirm_dialog.visible, "Restart should ask while Retry Last Choice is offered")
 	assert_eq(screen.confirm_dialog.confirm_button.text, "Restart")
+
+
+func test_start_screen_plays_the_menu_music():
+	MusicManager.stop()  # the story's intro uses the same track, so start from silence
+	await _open_start()
+	assert_eq(MusicManager.current_track, MusicManager.menu_track)

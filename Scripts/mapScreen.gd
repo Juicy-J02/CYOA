@@ -33,6 +33,8 @@ var empty_hint = null  # shown next to Start before anything has been found
 var far_endings = {}   # endings moved outside the map (see move_far_endings_outside)
 
 func _ready():
+	# Same track as the start screen, so it keeps playing when you open the map.
+	MusicManager.play(MusicManager.menu_track)
 	map = StoryMap.build(StoryData.story_data, START_ID)
 	build_cards()
 	update_counts()

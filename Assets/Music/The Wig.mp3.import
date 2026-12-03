@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bwj4rsejjlbho"
+path="res://.godot/imported/The Wig.mp3-cc155397fa83e0e308a0456deede1f37.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/The Wig.mp3"
+dest_files=["res://.godot/imported/The Wig.mp3-cc155397fa83e0e308a0456deede1f37.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

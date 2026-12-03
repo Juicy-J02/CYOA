@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bthq4g471b0aa"
+path="res://.godot/imported/Keep Trying.mp3-8455e2b446c49768caa362525f2405bd.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/Keep Trying.mp3"
+dest_files=["res://.godot/imported/Keep Trying.mp3-8455e2b446c49768caa362525f2405bd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

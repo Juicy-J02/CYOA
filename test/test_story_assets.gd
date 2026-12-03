@@ -81,3 +81,40 @@ func test_character_positions_are_on_screen():
 		if x < 0 or x > width or y < 0 or y > height:
 			problems.append("%s: position (%s, %s) is off a %dx%d screen" % [id, x, y, width, height])
 	assert_true(problems.is_empty(), H.report(problems))
+
+
+func test_every_music_cue_has_a_file():
+	# "music" can sit on any entry; each one must name a file in Assets/Music.
+	var problems := []
+	for id in nodes:
+		if not nodes[id].has("music"):
+			continue
+		var path: String = MusicManager.MUSIC_DIR + str(nodes[id]["music"])
+		if not ResourceLoader.exists(path):
+			problems.append("%s: no music file '%s'" % [id, path])
+		elif not load(path) is AudioStream:
+			problems.append("%s: '%s' is not audio" % [id, path])
+	assert_true(problems.is_empty(), H.report(problems))
+
+
+func test_menu_music_exists():
+	assert_true(ResourceLoader.exists(MusicManager.MUSIC_DIR + MusicManager.menu_track))
+
+
+func test_the_story_starts_with_music():
+	assert_true(nodes[H.START_ID].has("music"), "The first entry should start a track")
+
+
+func test_lists_music_files_nothing_uses():
+	# Not a failure; a reminder in case a track was forgotten.
+	var used := {MusicManager.menu_track: true}
+	for id in nodes:
+		if nodes[id].has("music"):
+			used[nodes[id]["music"]] = true
+	var unused := []
+	for file in DirAccess.get_files_at(MusicManager.MUSIC_DIR):
+		if file.ends_with(".mp3") and not used.has(file):
+			unused.append(file)
+	if not unused.is_empty():
+		gut.p("Music files nothing plays: %s" % ", ".join(unused))
+	assert_true(true)

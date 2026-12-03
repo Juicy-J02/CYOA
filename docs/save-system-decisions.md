@@ -165,5 +165,21 @@ Nothing extra is saved, because the story already autosaved at the current line,
 5. **Writing a new ending?** Add `"ending": "Title"` to the last line before `end_game` to name it on the Story Map.
 6. **Writing a QTE (quick-time event)?** Use a `"qte"` entry instead of a choice:
    `{"type": "qte", "map": "Fight: Shoot", "prompt": "SHOOT", "next": "<hit it in time>", "fail": "<ran out of time>"}`.
-   The player gets `qte_seconds` (top of `storyManager.gd`, 5 seconds) to click the prompt or press Space/Enter.
-   To change one QTE only, add `"time": 3.0`. A QTE saves like a choice, so Retry Last Choice brings back a missed one.
+   It's a timing bar: a marker sweeps back and forth, and clicking (or Space/Enter) in green or orange succeeds; red,
+   or never pressing, plays `"fail"`. Tune every QTE at the top of `storyManager.gd` (`qte_sweep_seconds`, `qte_sweeps`,
+   `qte_green`, `qte_orange`). Add `"difficulty": 2` to make one QTE faster with smaller zones.
+   A QTE saves like a choice, so Retry Last Choice brings back a missed one.
+7. **Changing the music?** Add `"music": "File Name.mp3"` (a file in `Assets/Music`) to the entry where the song should
+   change. It keeps playing until another entry names a different track, so only mark the changes. Any entry type works.
+
+## Music
+
+`MusicManager` (autoload, `Scripts/musicManager.gd`) plays one track at a time and crossfades to the next.
+- **Settings** at the top of the script: `volume_db` (-6), `fade_seconds` (1.0), `menu_track` (the start screen and
+  Story Map), and `play_once` (the game-over stings, which don't loop). Everything else loops.
+- **Asking for the track that's already playing does nothing**, so a song never restarts mid-way (e.g. going from the
+  start screen to the Story Map, or the intro, which also uses Main Menu).
+- **Saves keep the music.** StoryManager tracks `current_music`, the save stores it, and Continue and Retry Last Choice
+  start it again. Older saves without music still load; the menu music keeps playing until the next cue.
+- **A typo in a `"music"` field** logs a warning and keeps the current song instead of stopping the game.
+  `test_story_assets.gd` catches it before a merge.

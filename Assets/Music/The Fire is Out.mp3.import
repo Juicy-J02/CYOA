@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://db8fk75mmngei"
+path="res://.godot/imported/The Fire is Out.mp3-581c1fe13bdaa513e4b2b58c0098f029.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/The Fire is Out.mp3"
+dest_files=["res://.godot/imported/The Fire is Out.mp3-581c1fe13bdaa513e4b2b58c0098f029.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

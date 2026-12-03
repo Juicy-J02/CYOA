@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://n05oghw45j7v"
+path="res://.godot/imported/The First Quest.mp3-0268ce8fb6d513a6de43853ea587f007.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/The First Quest.mp3"
+dest_files=["res://.godot/imported/The First Quest.mp3-0268ce8fb6d513a6de43853ea587f007.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

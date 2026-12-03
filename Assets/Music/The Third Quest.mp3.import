@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://xj7eaqljuu62"
+path="res://.godot/imported/The Third Quest.mp3-a86c0b598b8210be47a709cb6d8ac282.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/The Third Quest.mp3"
+dest_files=["res://.godot/imported/The Third Quest.mp3-a86c0b598b8210be47a709cb6d8ac282.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
