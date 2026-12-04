@@ -6,7 +6,7 @@ static func get_nodes() -> Dictionary:
 	return {
 	"act2_scene1_background": {
 		"type": "background",
-		"background": "res://Assets/Backgrounds/DressingRoom.jpg",
+		"background": "res://Assets/Backgrounds/Store.jpg",
 		"music": "The First Quest.mp3",
 		"next": "act2_scene1_meet_friends"
 	},
@@ -187,7 +187,7 @@ static func get_nodes() -> Dictionary:
 	
 	"act2_scene1_u_background": {
 		"type": "background",
-		"background": "res://Assets/Backgrounds/DressingRoom.jpg",
+		"background": "res://Assets/Backgrounds/Store.jpg",
 		"music": "The Bow.mp3",
 		"next": "act2_scene1_u_meet_friends"
 	},
@@ -330,7 +330,7 @@ static func get_nodes() -> Dictionary:
 	
 	"act2_scene1_h_background": {
 		"type": "background",
-		"background": "res://Assets/Backgrounds/DressingRoom.jpg",
+		"background": "res://Assets/Backgrounds/Store.jpg",
 		"music": "The Wig.mp3",
 		"next": "act2_scene1_h_meet_friends"
 	},
@@ -396,7 +396,7 @@ static func get_nodes() -> Dictionary:
 	
 	"wig_on": {
 		"type": "background",
-		"background": "res://Assets/Backgrounds/DressingRoom.jpg",
+		"background": "res://Assets/Backgrounds/Store.jpg",
 		"next": "wig"
 	},
 	

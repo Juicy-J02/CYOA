@@ -64,7 +64,7 @@ static func get_nodes() -> Dictionary:
 		"type": "character",
 		"character": "res://Assets/Scenes/statue.png",
 		"position": {
-			"x": 850,
+			"x": 650,
 			"y": 475
 		},
 		"next": "narration_act1_scene3_4"

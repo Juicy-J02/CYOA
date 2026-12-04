@@ -126,7 +126,17 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "Zach shuts his bedroom door behind him.",
-		"next": "mom_act1_scene1_5"
+		"next": "mad"
+	},
+	
+	"mad": {
+		"type": "character",
+		"character": "res://Assets/Characters/zach_mad.png",
+		"position": {
+			"x": 580,
+			"y": 425
+		},
+		"next": "mom_act1_scene1_5",
 	},
 	
 	"mom_act1_scene1_5": {
@@ -154,16 +164,6 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "Zach",
 		"text": "Give me a sec, security is tight tonight.",
-		"next": "think"
-	},
-	
-	"think": {
-		"type": "character",
-		"character": "res://Assets/Characters/mc_ponder.png",
-		"position": {
-			"x": 580,
-			"y": 400
-		},
 		"next": "sneak_out"
 	},
 	
@@ -192,7 +192,7 @@ static func get_nodes() -> Dictionary:
 		"type": "character",
 		"character": "res://Assets/Scenes/out_window.png",
 		"position": {
-			"x": 640,
+			"x": 500,
 			"y": 360
 		},
 		"next": "narration_act1_scene1_window_0"

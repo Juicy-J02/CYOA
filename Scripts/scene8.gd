@@ -6,9 +6,9 @@ static func get_nodes() -> Dictionary:
 	return {
 	"act3_scene3_ue_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/WaitingRoom.jpg",
 		"music": "The Fire is Out.mp3",
-		"next": "narration_act3_scene3_ue_0"
+		"next": "act3_scene3_ueo_dragon"
 	},
 	
 	"narration_act3_scene3_ue_0": {
@@ -16,6 +16,26 @@ static func get_nodes() -> Dictionary:
 		"speaker": "",
 		"text": "Zach steps down from on top of its head, looks at his reflection in the bloody sword, and drops it to the ground.",
 		"next": "narration_act3_scene3_ue_1"
+	},
+	
+	"act3_scene3_ueo_dragon": {
+		"type": "character",
+		"character": "res://Assets/dead_dragon.png",
+		"position": {
+			"x": 800,
+			"y": 600
+		},
+		"next": "act3_scene3_ueo_zach"
+	},
+	
+	"act3_scene3_ueo_zach": {
+		"type": "character",
+		"character": "res://Assets/Characters/zach_uncertain.png",
+		"position": {
+			"x": 600,
+			"y": 500
+		},
+		"next": "narration_act3_scene3_ue_0"
 	},
 	
 	"narration_act3_scene3_ue_1": {
@@ -48,9 +68,9 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene3_he_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/WaitingRoom.jpg",
 		"music": "The Fire is Out.mp3",
-		"next": "narration_act3_scene3_he_0"
+		"next": "act3_scene3_he_dragon"
 	},
 	
 	"narration_act3_scene3_he_0": {
@@ -58,6 +78,26 @@ static func get_nodes() -> Dictionary:
 		"speaker": "",
 		"text": "Zach steps down from on top of its head, looks at his reflection in the bloody sword, and drops it to the ground.",
 		"next": "narration_act3_scene3_he_1"
+	},
+	
+	"act3_scene3_he_dragon": {
+		"type": "character",
+		"character": "res://Assets/dead_dragon.png",
+		"position": {
+			"x": 800,
+			"y": 600
+		},
+		"next": "act3_scene3_he_zach"
+	},
+	
+	"act3_scene3_he_zach": {
+		"type": "character",
+		"character": "res://Assets/Characters/zach_uncertain.png",
+		"position": {
+			"x": 600,
+			"y": 500
+		},
+		"next": "narration_act3_scene3_he_0"
 	},
 	
 	"narration_act3_scene3_he_1": {
@@ -90,9 +130,9 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene3_uf_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/WaitingRoom.jpg",
 		"music": "The Fire is Out.mp3",
-		"next": "narration_act3_scene3_uf_0"
+		"next": "act3_scene3_uf_dragon"
 	},
 	
 	"narration_act3_scene3_uf_0": {
@@ -100,6 +140,26 @@ static func get_nodes() -> Dictionary:
 		"speaker": "",
 		"text": "Zach steps down from on top of its head, looks at his reflection in the bloody sword, and drops it to the ground.",
 		"next": "narration_act3_scene3_uf_1"
+	},
+	
+	"act3_scene3_uf_dragon": {
+		"type": "character",
+		"character": "res://Assets/dead_dragon.png",
+		"position": {
+			"x": 800,
+			"y": 600
+		},
+		"next": "act3_scene3_uf_zach"
+	},
+	
+	"act3_scene3_uf_zach": {
+		"type": "character",
+		"character": "res://Assets/Characters/zach_uncertain.png",
+		"position": {
+			"x": 600,
+			"y": 500
+		},
+		"next": "narration_act3_scene3_uf_0"
 	},
 	
 	"narration_act3_scene3_uf_1": {
@@ -132,9 +192,9 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene3_hf_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/WaitingRoom.jpg",
 		"music": "The Fire is Out.mp3",
-		"next": "narration_act3_scene3_hf_0"
+		"next": "act3_scene3_hf_dragon"
 	},
 	
 	"narration_act3_scene3_hf_0": {
@@ -142,6 +202,26 @@ static func get_nodes() -> Dictionary:
 		"speaker": "",
 		"text": "Zach steps down from on top of its head, looks at his reflection in the bloody sword, and drops it to the ground.",
 		"next": "narration_act3_scene3_hf_1"
+	},
+	
+	"act3_scene3_hf_dragon": {
+		"type": "character",
+		"character": "res://Assets/dead_dragon.png",
+		"position": {
+			"x": 800,
+			"y": 600
+		},
+		"next": "act3_scene3_hf_zach"
+	},
+	
+	"act3_scene3_hf_zach": {
+		"type": "character",
+		"character": "res://Assets/Characters/zach_uncertain.png",
+		"position": {
+			"x": 600,
+			"y": 500
+		},
+		"next": "narration_act3_scene3_hf_0"
 	},
 	
 	"narration_act3_scene3_hf_1": {
@@ -218,13 +298,6 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "Zach watches Kyle and Jayce step inside the elevator, the doors closing behind them.",
-		"next": "narrator_act3_scene3_slay_0"
-	},
-	
-	"narrator_act3_scene3_slay_0": {
-		"type": "dialogue",
-		"speaker": "The Narrator",
-		"text": "Where are they going?",
 		"next": "act3_scene3_slay_background"
 	},
 	
@@ -251,9 +324,9 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene3_fail_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/WaitingRoom.jpg",
 		"music": "Failure.mp3",
-		"next": "narration_act3_scene3_fail_0"
+		"next": "act3_scene3_fail_art_zach"
 	},
 	
 	"narration_act3_scene3_fail_0": {
@@ -273,8 +346,8 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene3_escape_background": {
 		"type": "background",
-		"background": "",
-		"next": "narration_act3_scene3_escape_0"
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene3_escape_art_dragon"
 	},
 	
 	"narration_act3_scene3_escape_0": {
@@ -294,9 +367,9 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene3_caught_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
 		"music": "Keep Trying.mp3",
-		"next": "narration_act3_scene3_caught_0"
+		"next": "act3_scene3_caught_art_portal"
 	},
 	
 	"narration_act3_scene3_caught_0": {
@@ -316,5 +389,45 @@ static func get_nodes() -> Dictionary:
 	
 	"end_game": {
 		"type": "end_game"
+	},
+
+	"act3_scene3_fail_art_zach": {
+		"type": "character",
+		"character": "res://Assets/you_died.png",
+		"position": {
+			"x": 640,
+			"y": 360
+		},
+		"next": "narration_act3_scene3_fail_0"
+	},
+
+	"act3_scene3_escape_art_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "narration_act3_scene3_escape_0"
+	},
+
+	"act3_scene3_caught_art_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 640,
+			"y": 300
+		},
+		"next": "act3_scene3_caught_art_narrator"
+	},
+
+	"act3_scene3_caught_art_narrator": {
+		"type": "character",
+		"character": "res://Assets/Characters/narrator.png",
+		"position": {
+			"x": 650,
+			"y": 350
+		},
+		"next": "narration_act3_scene3_caught_0"
 	}
 }

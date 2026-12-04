@@ -39,22 +39,6 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "Zach",
 		"text": "Mad I keep messing up their script.",
-		"next": "act1_scene2_background_2"
-	},
-	
-	"act1_scene2_background_2": {
-		"type": "background",
-		"background": "",
-		"next": "act1_scene2_meet_friends_2"
-	},
-	
-	"act1_scene2_meet_friends_2": {
-		"type": "character",
-		"character": "res://Assets/Characters/meet_friends.png",
-		"position": {
-			"x": 700,
-			"y": 375
-		},
 		"next": "zach_act1_scene2_2"
 	},
 	
@@ -165,7 +149,7 @@ static func get_nodes() -> Dictionary:
 	
 	"act1_scene2_background_3": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/Diner.jpg",
 		"next": "act1_scene2_meet_friends_3"
 	},
 	
@@ -272,7 +256,7 @@ static func get_nodes() -> Dictionary:
 	
 	"act1_scene2_background_4": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/Park.jpg",
 		"next": "act1_scene2_meet_friends_4"
 	},
 	

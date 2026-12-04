@@ -7,14 +7,14 @@ static func get_nodes() -> Dictionary:
 	return {
 	"act3_scene1_ueo_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/WaitingRoom.jpg",
 		"music": "Slay The Dragon (U-E).mp3",
 		"next": "act3_scene1_ueo_meet_friends"
 	},
 	
 	"act3_scene1_ueo_meet_friends": {
 		"type": "character",
-		"character": "res://Assets/Characters/meet_friends.png",
+		"character": "res://Assets/Scenes/face_off_with_dragon.png",
 		"position": {
 			"x": 700,
 			"y": 425
@@ -208,17 +208,17 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene2_ueb_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
 		"music": "Chase The Sun (U-E).mp3",
 		"next": "act3_scene2_ueb_meet_friends"
 	},
 	
 	"act3_scene2_ueb_meet_friends": {
 		"type": "character",
-		"character": "res://Assets/Characters/meet_friends.png",
+		"character": "res://Assets/Characters/dragon.png",
 		"position": {
 			"x": 700,
-			"y": 425
+			"y": 463.25
 		},
 		"next": "narrator_act3_scene2_ueb_0"
 	},
@@ -234,7 +234,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "He opens a portal to Zach's parents' house in front of you.",
-		"next": "narration_act3_scene2_ueb_1"
+		"next": "act3_scene2_ueb_portal_house_background"
 	},
 	
 	"narration_act3_scene2_ueb_1": {
@@ -280,7 +280,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Dragon swerves around the portal and keeps flying towards the sun.",
-		"next": "narrator_act3_scene2_ueb_swerve_1_0"
+		"next": "act3_scene2_ueb_clear_house_background"
 	},
 	
 	"narrator_act3_scene2_ueb_swerve_1_0": {
@@ -294,7 +294,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "He opens a portal to Zach's parents' office in front of you.",
-		"next": "narration_act3_scene2_ueb_swerve_1_1"
+		"next": "act3_scene2_ueb_portal_office_background"
 	},
 	
 	"narration_act3_scene2_ueb_swerve_1_1": {
@@ -340,7 +340,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Dragon swerves around the portal and keeps flying towards the sun.",
-		"next": "narrator_act3_scene2_ueb_swerve_2_0"
+		"next": "act3_scene2_ueb_clear_office_background"
 	},
 	
 	"narrator_act3_scene2_ueb_swerve_2_0": {
@@ -354,7 +354,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Narrator opens a portal to The Statue in front of you.",
-		"next": "narration_act3_scene2_ueb_swerve_2_1"
+		"next": "act3_scene2_ueb_portal_statue_background"
 	},
 	
 	"narration_act3_scene2_ueb_swerve_2_1": {
@@ -398,7 +398,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Dragon growls and a bright flame appears in its mouth.",
-		"next": "narration_act3_scene2_ueb_blast_2"
+		"next": "act3_scene2_ueb_dragon_fire_flame"
 	},
 	
 	"narration_act3_scene2_ueb_blast_2": {
@@ -410,14 +410,14 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene1_heo_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/WaitingRoom.jpg",
 		"music": "Slay The Dragon (H-E).mp3",
 		"next": "act3_scene1_heo_meet_friends"
 	},
 	
 	"act3_scene1_heo_meet_friends": {
 		"type": "character",
-		"character": "res://Assets/Characters/meet_friends.png",
+		"character": "res://Assets/Scenes/face_off_with_dragon.png",
 		"position": {
 			"x": 700,
 			"y": 425
@@ -611,17 +611,17 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene2_heb_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
 		"music": "Chase The Sun (H-E).mp3",
 		"next": "act3_scene2_heb_meet_friends"
 	},
 	
 	"act3_scene2_heb_meet_friends": {
 		"type": "character",
-		"character": "res://Assets/Characters/meet_friends.png",
+		"character": "res://Assets/Characters/dragon.png",
 		"position": {
 			"x": 700,
-			"y": 425
+			"y": 463.25
 		},
 		"next": "narrator_act3_scene2_heb_0"
 	},
@@ -637,7 +637,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "He opens a portal to Zach's parents' house in front of you.",
-		"next": "narration_act3_scene2_heb_1"
+		"next": "act3_scene2_heb_portal_house_background"
 	},
 	
 	"narration_act3_scene2_heb_1": {
@@ -676,7 +676,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Dragon swerves around the portal and keeps flying towards the sun.",
-		"next": "narrator_act3_scene2_heb_swerve_1_0"
+		"next": "act3_scene2_heb_clear_house_background"
 	},
 	
 	"narrator_act3_scene2_heb_swerve_1_0": {
@@ -690,7 +690,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "He opens a portal to Zach's parents' office in front of you.",
-		"next": "narration_act3_scene2_heb_swerve_1_1"
+		"next": "act3_scene2_heb_portal_office_background"
 	},
 	
 	"narration_act3_scene2_heb_swerve_1_1": {
@@ -736,7 +736,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Dragon swerves around the portal and keeps flying towards the sun.",
-		"next": "narrator_act3_scene2_heb_swerve_2_0"
+		"next": "act3_scene2_heb_clear_office_background"
 	},
 	
 	"narrator_act3_scene2_heb_swerve_2_0": {
@@ -750,7 +750,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Narrator opens a portal to The Statue in front of you.",
-		"next": "narration_act3_scene2_heb_swerve_2_1"
+		"next": "act3_scene2_heb_portal_statue_background"
 	},
 	
 	"narration_act3_scene2_heb_swerve_2_1": {
@@ -794,7 +794,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Dragon growls and a bright flame appears in its mouth.",
-		"next": "narration_act3_scene2_heb_blast_2"
+		"next": "act3_scene2_heb_dragon_fire_flame"
 	},
 	
 	"narration_act3_scene2_heb_blast_2": {
@@ -806,14 +806,14 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene1_ufo_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/WaitingRoom.jpg",
 		"music": "Slay The Dragon (U-F).mp3",
 		"next": "act3_scene1_ufo_meet_friends"
 	},
 	
 	"act3_scene1_ufo_meet_friends": {
 		"type": "character",
-		"character": "res://Assets/Characters/meet_friends.png",
+		"character": "res://Assets/Scenes/face_off_with_dragon.png",
 		"position": {
 			"x": 700,
 			"y": 425
@@ -1007,17 +1007,17 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene2_ufb_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
 		"music": "Chase The Sun (U-F).mp3",
 		"next": "act3_scene2_ufb_meet_friends"
 	},
 	
 	"act3_scene2_ufb_meet_friends": {
 		"type": "character",
-		"character": "res://Assets/Characters/meet_friends.png",
+		"character": "res://Assets/Characters/dragon.png",
 		"position": {
 			"x": 700,
-			"y": 425
+			"y": 463.25
 		},
 		"next": "narrator_act3_scene2_ufb_0"
 	},
@@ -1033,7 +1033,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "He opens a portal to Zach's parents' house in front of you.",
-		"next": "narration_act3_scene2_ufb_1"
+		"next": "act3_scene2_ufb_portal_house_background"
 	},
 	
 	"narration_act3_scene2_ufb_1": {
@@ -1079,7 +1079,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Dragon swerves around the portal and keeps flying towards the sun.",
-		"next": "narrator_act3_scene2_ufb_swerve_1_0"
+		"next": "act3_scene2_ufb_clear_house_background"
 	},
 	
 	"narrator_act3_scene2_ufb_swerve_1_0": {
@@ -1093,7 +1093,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "He opens a portal to Zach's parents' office in front of you.",
-		"next": "narration_act3_scene2_ufb_swerve_1_1"
+		"next": "act3_scene2_ufb_portal_office_background"
 	},
 	
 	"narration_act3_scene2_ufb_swerve_1_1": {
@@ -1132,7 +1132,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Dragon swerves around the portal and keeps flying towards the sun.",
-		"next": "narrator_act3_scene2_ufb_swerve_2_0"
+		"next": "act3_scene2_ufb_clear_office_background"
 	},
 	
 	"narrator_act3_scene2_ufb_swerve_2_0": {
@@ -1146,7 +1146,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Narrator opens a portal to The Statue in front of you.",
-		"next": "narration_act3_scene2_ufb_swerve_2_1"
+		"next": "act3_scene2_ufb_portal_statue_background"
 	},
 	
 	"narration_act3_scene2_ufb_swerve_2_1": {
@@ -1190,7 +1190,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Dragon growls and a bright flame appears in its mouth.",
-		"next": "narration_act3_scene2_ufb_blast_2"
+		"next": "act3_scene2_ufb_dragon_fire_flame"
 	},
 	
 	"narration_act3_scene2_ufb_blast_2": {
@@ -1202,14 +1202,14 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene1_hfo_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/WaitingRoom.jpg",
 		"music": "Slay The Dragon (H-F).mp3",
 		"next": "act3_scene1_hfo_meet_friends"
 	},
 	
 	"act3_scene1_hfo_meet_friends": {
 		"type": "character",
-		"character": "res://Assets/Characters/meet_friends.png",
+		"character": "res://Assets/Scenes/face_off_with_dragon.png",
 		"position": {
 			"x": 700,
 			"y": 425
@@ -1403,17 +1403,17 @@ static func get_nodes() -> Dictionary:
 	
 	"act3_scene2_hfb_background": {
 		"type": "background",
-		"background": "",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
 		"music": "Chase The Sun (H-F).mp3",
 		"next": "act3_scene2_hfb_meet_friends"
 	},
 	
 	"act3_scene2_hfb_meet_friends": {
 		"type": "character",
-		"character": "res://Assets/Characters/meet_friends.png",
+		"character": "res://Assets/Characters/dragon.png",
 		"position": {
 			"x": 700,
-			"y": 425
+			"y": 463.25
 		},
 		"next": "narrator_act3_scene2_hfb_0"
 	},
@@ -1429,7 +1429,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "He opens a portal to Zach's parents' house in front of you.",
-		"next": "narration_act3_scene2_hfb_1"
+		"next": "act3_scene2_hfb_portal_house_background"
 	},
 	
 	"narration_act3_scene2_hfb_1": {
@@ -1468,7 +1468,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Dragon swerves around the portal and keeps flying towards the sun.",
-		"next": "narrator_act3_scene2_hfb_swerve_1_0"
+		"next": "act3_scene2_hfb_clear_house_background"
 	},
 	
 	"narrator_act3_scene2_hfb_swerve_1_0": {
@@ -1482,7 +1482,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "He opens a portal to Zach's parents' office in front of you.",
-		"next": "narration_act3_scene2_hfb_swerve_1_1"
+		"next": "act3_scene2_hfb_portal_office_background"
 	},
 	
 	"narration_act3_scene2_hfb_swerve_1_1": {
@@ -1521,7 +1521,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Dragon swerves around the portal and keeps flying towards the sun.",
-		"next": "narrator_act3_scene2_hfb_swerve_2_0"
+		"next": "act3_scene2_hfb_clear_office_background"
 	},
 	
 	"narrator_act3_scene2_hfb_swerve_2_0": {
@@ -1535,7 +1535,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Narrator opens a portal to The Statue in front of you.",
-		"next": "narration_act3_scene2_hfb_swerve_2_1"
+		"next": "act3_scene2_hfb_portal_statue_background"
 	},
 	
 	"narration_act3_scene2_hfb_swerve_2_1": {
@@ -1579,7 +1579,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The Dragon growls and a bright flame appears in its mouth.",
-		"next": "narration_act3_scene2_hfb_blast_2"
+		"next": "act3_scene2_hfb_dragon_fire_flame"
 	},
 	
 	"narration_act3_scene2_hfb_blast_2": {
@@ -1642,7 +1642,7 @@ static func get_nodes() -> Dictionary:
 		"type": "dialogue",
 		"speaker": "",
 		"text": "The portal closes.",
-		"next": "act3_scene2_blast_8"
+		"next": "act3_scene2_sunrise_background"
 	},
 	
 	"act3_scene2_blast_8": {
@@ -1661,5 +1661,501 @@ static func get_nodes() -> Dictionary:
 				"next": "act3_scene3_escape_background"
 			}
 		]
+	},
+
+	"act3_scene2_ueb_portal_house_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_ueb_portal_house_dragon"
+	},
+
+	"act3_scene2_ueb_portal_house_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_ueb_portal_house_portal"
+	},
+
+	"act3_scene2_ueb_portal_house_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 1110,
+			"y": 300
+		},
+		"next": "narration_act3_scene2_ueb_1"
+	},
+
+	"act3_scene2_ueb_clear_house_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_ueb_clear_house_dragon"
+	},
+
+	"act3_scene2_ueb_clear_house_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "narrator_act3_scene2_ueb_swerve_1_0"
+	},
+
+	"act3_scene2_ueb_portal_office_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_ueb_portal_office_dragon"
+	},
+
+	"act3_scene2_ueb_portal_office_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_ueb_portal_office_portal"
+	},
+
+	"act3_scene2_ueb_portal_office_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 1110,
+			"y": 300
+		},
+		"next": "narration_act3_scene2_ueb_swerve_1_1"
+	},
+
+	"act3_scene2_ueb_clear_office_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_ueb_clear_office_dragon"
+	},
+
+	"act3_scene2_ueb_clear_office_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "narrator_act3_scene2_ueb_swerve_2_0"
+	},
+
+	"act3_scene2_ueb_portal_statue_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_ueb_portal_statue_dragon"
+	},
+
+	"act3_scene2_ueb_portal_statue_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_ueb_portal_statue_portal"
+	},
+
+	"act3_scene2_ueb_portal_statue_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 1110,
+			"y": 300
+		},
+		"next": "narration_act3_scene2_ueb_swerve_2_1"
+	},
+
+	"act3_scene2_ueb_dragon_fire_flame": {
+		"type": "character",
+		"character": "res://Assets/flame.png",
+		"position": {
+			"x": 610,
+			"y": 290
+		},
+		"next": "narration_act3_scene2_ueb_blast_2"
+	},
+
+	"act3_scene2_heb_portal_house_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_heb_portal_house_dragon"
+	},
+
+	"act3_scene2_heb_portal_house_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_heb_portal_house_portal"
+	},
+
+	"act3_scene2_heb_portal_house_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 1110,
+			"y": 300
+		},
+		"next": "narration_act3_scene2_heb_1"
+	},
+
+	"act3_scene2_heb_clear_house_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_heb_clear_house_dragon"
+	},
+
+	"act3_scene2_heb_clear_house_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "narrator_act3_scene2_heb_swerve_1_0"
+	},
+
+	"act3_scene2_heb_portal_office_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_heb_portal_office_dragon"
+	},
+
+	"act3_scene2_heb_portal_office_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_heb_portal_office_portal"
+	},
+
+	"act3_scene2_heb_portal_office_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 1110,
+			"y": 300
+		},
+		"next": "narration_act3_scene2_heb_swerve_1_1"
+	},
+
+	"act3_scene2_heb_clear_office_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_heb_clear_office_dragon"
+	},
+
+	"act3_scene2_heb_clear_office_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "narrator_act3_scene2_heb_swerve_2_0"
+	},
+
+	"act3_scene2_heb_portal_statue_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_heb_portal_statue_dragon"
+	},
+
+	"act3_scene2_heb_portal_statue_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_heb_portal_statue_portal"
+	},
+
+	"act3_scene2_heb_portal_statue_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 1110,
+			"y": 300
+		},
+		"next": "narration_act3_scene2_heb_swerve_2_1"
+	},
+
+	"act3_scene2_heb_dragon_fire_flame": {
+		"type": "character",
+		"character": "res://Assets/flame.png",
+		"position": {
+			"x": 610,
+			"y": 290
+		},
+		"next": "narration_act3_scene2_heb_blast_2"
+	},
+
+	"act3_scene2_ufb_portal_house_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_ufb_portal_house_dragon"
+	},
+
+	"act3_scene2_ufb_portal_house_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_ufb_portal_house_portal"
+	},
+
+	"act3_scene2_ufb_portal_house_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 1110,
+			"y": 300
+		},
+		"next": "narration_act3_scene2_ufb_1"
+	},
+
+	"act3_scene2_ufb_clear_house_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_ufb_clear_house_dragon"
+	},
+
+	"act3_scene2_ufb_clear_house_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "narrator_act3_scene2_ufb_swerve_1_0"
+	},
+
+	"act3_scene2_ufb_portal_office_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_ufb_portal_office_dragon"
+	},
+
+	"act3_scene2_ufb_portal_office_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_ufb_portal_office_portal"
+	},
+
+	"act3_scene2_ufb_portal_office_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 1110,
+			"y": 300
+		},
+		"next": "narration_act3_scene2_ufb_swerve_1_1"
+	},
+
+	"act3_scene2_ufb_clear_office_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_ufb_clear_office_dragon"
+	},
+
+	"act3_scene2_ufb_clear_office_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "narrator_act3_scene2_ufb_swerve_2_0"
+	},
+
+	"act3_scene2_ufb_portal_statue_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_ufb_portal_statue_dragon"
+	},
+
+	"act3_scene2_ufb_portal_statue_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_ufb_portal_statue_portal"
+	},
+
+	"act3_scene2_ufb_portal_statue_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 1110,
+			"y": 300
+		},
+		"next": "narration_act3_scene2_ufb_swerve_2_1"
+	},
+
+	"act3_scene2_ufb_dragon_fire_flame": {
+		"type": "character",
+		"character": "res://Assets/flame.png",
+		"position": {
+			"x": 610,
+			"y": 290
+		},
+		"next": "narration_act3_scene2_ufb_blast_2"
+	},
+
+	"act3_scene2_hfb_portal_house_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_hfb_portal_house_dragon"
+	},
+
+	"act3_scene2_hfb_portal_house_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_hfb_portal_house_portal"
+	},
+
+	"act3_scene2_hfb_portal_house_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 1110,
+			"y": 300
+		},
+		"next": "narration_act3_scene2_hfb_1"
+	},
+
+	"act3_scene2_hfb_clear_house_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_hfb_clear_house_dragon"
+	},
+
+	"act3_scene2_hfb_clear_house_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "narrator_act3_scene2_hfb_swerve_1_0"
+	},
+
+	"act3_scene2_hfb_portal_office_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_hfb_portal_office_dragon"
+	},
+
+	"act3_scene2_hfb_portal_office_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_hfb_portal_office_portal"
+	},
+
+	"act3_scene2_hfb_portal_office_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 1110,
+			"y": 300
+		},
+		"next": "narration_act3_scene2_hfb_swerve_1_1"
+	},
+
+	"act3_scene2_hfb_clear_office_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_hfb_clear_office_dragon"
+	},
+
+	"act3_scene2_hfb_clear_office_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "narrator_act3_scene2_hfb_swerve_2_0"
+	},
+
+	"act3_scene2_hfb_portal_statue_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_hfb_portal_statue_dragon"
+	},
+
+	"act3_scene2_hfb_portal_statue_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_hfb_portal_statue_portal"
+	},
+
+	"act3_scene2_hfb_portal_statue_portal": {
+		"type": "character",
+		"character": "res://Assets/portal.png",
+		"position": {
+			"x": 1110,
+			"y": 300
+		},
+		"next": "narration_act3_scene2_hfb_swerve_2_1"
+	},
+
+	"act3_scene2_hfb_dragon_fire_flame": {
+		"type": "character",
+		"character": "res://Assets/flame.png",
+		"position": {
+			"x": 610,
+			"y": 290
+		},
+		"next": "narration_act3_scene2_hfb_blast_2"
+	},
+
+	"act3_scene2_sunrise_background": {
+		"type": "background",
+		"background": "res://Assets/Backgrounds/Sky.jpg",
+		"next": "act3_scene2_sunrise_dragon"
+	},
+
+	"act3_scene2_sunrise_dragon": {
+		"type": "character",
+		"character": "res://Assets/Characters/dragon.png",
+		"position": {
+			"x": 650,
+			"y": 463.25
+		},
+		"next": "act3_scene2_blast_8"
 	}
 }

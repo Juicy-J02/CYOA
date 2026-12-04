@@ -50,49 +50,49 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 4
 
-[node name="LastChoiceRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer/ButtonContainer"]
+[node name="LastChoiceRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer/ButtonContainer" unique_id=1382234536]
 layout_mode = 2
 
-[node name="Marker" type="Label" parent="CenterContainer/VBoxContainer/ButtonContainer/LastChoiceRow"]
+[node name="Marker" type="Label" parent="CenterContainer/VBoxContainer/ButtonContainer/LastChoiceRow" unique_id=1831934886]
 custom_minimum_size = Vector2(34, 0)
 layout_mode = 2
 theme_type_variation = &"MenuMarker"
 
-[node name="LastChoiceButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonContainer/LastChoiceRow"]
+[node name="LastChoiceButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonContainer/LastChoiceRow" unique_id=162297990]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MenuTextButton"
 text = "Retry Last Choice"
 
-[node name="RestartRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer/ButtonContainer"]
+[node name="RestartRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer/ButtonContainer" unique_id=1615252012]
 layout_mode = 2
 
-[node name="Marker" type="Label" parent="CenterContainer/VBoxContainer/ButtonContainer/RestartRow"]
+[node name="Marker" type="Label" parent="CenterContainer/VBoxContainer/ButtonContainer/RestartRow" unique_id=2018731299]
 custom_minimum_size = Vector2(34, 0)
 layout_mode = 2
 theme_type_variation = &"MenuMarker"
 
-[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonContainer/RestartRow"]
+[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonContainer/RestartRow" unique_id=736683806]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MenuTextButton"
 text = "Restart from Beginning"
 
-[node name="ExitRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer/ButtonContainer"]
+[node name="ExitRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer/ButtonContainer" unique_id=1840190381]
 layout_mode = 2
 
-[node name="Marker" type="Label" parent="CenterContainer/VBoxContainer/ButtonContainer/ExitRow"]
+[node name="Marker" type="Label" parent="CenterContainer/VBoxContainer/ButtonContainer/ExitRow" unique_id=2072123352]
 custom_minimum_size = Vector2(34, 0)
 layout_mode = 2
 theme_type_variation = &"MenuMarker"
 
-[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonContainer/ExitRow"]
+[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonContainer/ExitRow" unique_id=1385217970]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MenuTextButton"
 text = "Main Menu"
 
-[node name="ConfirmDialog" parent="." instance=ExtResource("2_confirm")]
+[node name="ConfirmDialog" parent="." unique_id=1226731343 instance=ExtResource("2_confirm")]
 layout_mode = 1
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonContainer/LastChoiceRow/LastChoiceButton" to="." method="_on_last_choice_button_pressed"]
