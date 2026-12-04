@@ -13,11 +13,12 @@ func has_save():
 
 # checkpoint = true marks a save written at an ending that points back at the last choice,
 # so the start screen can label it "Retry Last Choice" instead of "Continue".
-func save_game(node_id, background, characters, last_choice, checkpoint = false):
+func save_game(node_id, background, characters, last_choice, checkpoint = false, music = ""):
 	var config = ConfigFile.new()
 	config.set_value("save", "node_id", node_id)
 	config.set_value("save", "background", background)
 	config.set_value("save", "characters", characters)
+	config.set_value("save", "music", music)
 	config.set_value("save", "last_choice", last_choice)
 	config.set_value("save", "checkpoint", checkpoint)
 	config.save(SAVE_PATH)
@@ -34,6 +35,7 @@ func load_game():
 		"node_id": config.get_value("save", "node_id", ""),
 		"background": config.get_value("save", "background", ""),
 		"characters": config.get_value("save", "characters", []),
+		"music": config.get_value("save", "music", ""),
 	})
 	if state.is_empty():
 		return {}
@@ -52,6 +54,7 @@ func clean_state(raw):
 		return {}
 
 	var background = raw.get("background", "")
+	var music = raw.get("music", "")
 	var characters = []
 	var raw_characters = raw.get("characters", [])
 	if raw_characters is Array:
@@ -63,6 +66,7 @@ func clean_state(raw):
 		"node_id": node_id,
 		"background": background if background is String else "",
 		"characters": characters,
+		"music": music if music is String else "",
 	}
 
 func delete_save():

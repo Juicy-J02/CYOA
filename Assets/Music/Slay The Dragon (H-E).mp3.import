@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dc1n7o8myb3r3"
+path="res://.godot/imported/Slay The Dragon (H-E).mp3-c75d97c973f66fffb94048fcf5526f45.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/Slay The Dragon (H-E).mp3"
+dest_files=["res://.godot/imported/Slay The Dragon (H-E).mp3-c75d97c973f66fffb94048fcf5526f45.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

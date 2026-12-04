@@ -165,5 +165,35 @@ Nothing extra is saved, because the story already autosaved at the current line,
 5. **Writing a new ending?** Add `"ending": "Title"` to the last line before `end_game` to name it on the Story Map.
 6. **Writing a QTE (quick-time event)?** Use a `"qte"` entry instead of a choice:
    `{"type": "qte", "map": "Fight: Shoot", "prompt": "SHOOT", "next": "<hit it in time>", "fail": "<ran out of time>"}`.
-   The player gets `qte_seconds` (top of `storyManager.gd`, 5 seconds) to click the prompt or press Space/Enter.
-   To change one QTE only, add `"time": 3.0`. A QTE saves like a choice, so Retry Last Choice brings back a missed one.
+   It's a timing bar: a marker sweeps back and forth, and clicking (or Space/Enter) in green or orange succeeds; red,
+   or never pressing, plays `"fail"`. Tune every QTE at the top of `storyManager.gd` (`qte_sweep_seconds`, `qte_sweeps`,
+   `qte_green`, `qte_orange`). Add `"difficulty": 2` to make one QTE faster with smaller zones.
+   A QTE saves like a choice, so Retry Last Choice brings back a missed one.
+7. **Changing the music?** Add `"music": "File Name.mp3"` (a file in `Assets/Music`) to the entry where the song should
+   change. It keeps playing until another entry names a different track, so only mark the changes. Any entry type works.
+   `"music": ""` fades to silence (the intro uses it, since the script says "MUSIC: none" there).
+
+## Music
+
+`MusicManager` (autoload, `Scripts/musicManager.gd`) plays one track at a time and crossfades to the next.
+- **Settings** at the top of the script: `volume_db` (-6), `fade_seconds` (1.0), `menu_track` (the start screen and
+  Story Map), and `play_once` (the game-over stings, which don't loop). Everything else loops.
+- **Asking for the track that's already playing does nothing**, so a song never restarts mid-way (e.g. going from the
+  start screen to the Story Map, or the intro, which also uses Main Menu).
+- **Saves keep the music.** StoryManager tracks `current_music`, the save stores it, and Continue and Retry Last Choice
+  start it again, or stay silent if the save was made in a silent part. Older saves without music still load.
+- **A typo in a `"music"` field** logs a warning and keeps the current song instead of stopping the game.
+  `test_story_assets.gd` catches it before a merge.
+
+## Volume control
+
+`VolumeControl` (autoload, `Scripts/volumeControl.gd`) puts a round speaker button in the top-right corner of every
+screen. Clicking it opens a small panel with a slider (drag it, or use the mouse wheel or arrow keys). It sets the
+**Master** audio bus, so it covers all sound, and the setting is saved in `user://settings.cfg`.
+- **Clicks on the button or panel never advance the story or count as a QTE try.** `inputManager.gd` asks
+  `VolumeControl.takes_click(position)` before every story click. Clicking anywhere else while the panel is open just
+  closes it. Escape closes it too, before the screen sees the key.
+- **The button never takes keyboard focus**, so Space/Enter still work for the story, menus and QTEs.
+- **A screen with something in its top-right corner** should leave room for the button:
+  `VolumeControl.reserved_width(right_margin)` gives the width (the Story Map's header uses it).
+- **Settings** at the top of the script: `default_volume` (80%) and `wheel_step` (5%). Colors match `mainTheme.tres`.

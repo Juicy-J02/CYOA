@@ -35,6 +35,8 @@ var story_data = StoryData.story_data
 # What's on screen right now, so a save can rebuild it.
 var current_background = ""
 var current_characters = []
+# The music playing for the story (a file in Assets/Music), so a save can restart it.
+var current_music = ""
 
 # The most recent choice and the screen around it, for Game Over's "Retry Last Choice".
 var last_choice = {}
@@ -68,6 +70,7 @@ func start_story(start_id):
 	cancel_qte()
 	current_background = ""
 	current_characters = []
+	current_music = ""
 	last_choice = {}
 	play_node(start_id)
 
@@ -79,6 +82,9 @@ func continue_story(save):
 	# A save carries its last choice; a retried choice doesn't, and re-records itself below.
 	last_choice = save.get("last_choice", {})
 	background_request.emit(current_background)
+	# "" means silence (e.g. the intro), so the menu music stops when the story resumes there.
+	current_music = save.get("music", "")
+	MusicManager.play(current_music)
 
 	for character in save.characters:
 		# Skip art that was renamed or removed since the save was made.
@@ -99,6 +105,12 @@ func play_node(node_id):
 
 	var node_data = story_data[node_id]
 
+	# Any entry can change the music with "music": "File Name.mp3". It keeps playing
+	# until another entry names a different track.
+	if node_data.has("music"):
+		current_music = node_data.music
+		MusicManager.play(current_music)
+
 	if node_data.type in SAVE_TYPES:
 		if node_data.type in DECISION_TYPES:
 			SaveManager.mark_group_seen(StoryMap.group_key(node_id, node_data))
@@ -108,8 +120,9 @@ func play_node(node_id):
 				"node_id": node_id,
 				"background": current_background,
 				"characters": current_characters.duplicate(true),
+				"music": current_music,
 			}
-		SaveManager.save_game(node_id, current_background, current_characters, last_choice)
+		SaveManager.save_game(node_id, current_background, current_characters, last_choice, false, current_music)
 
 	match node_data.type:
 		"dialogue":
@@ -271,6 +284,6 @@ func end_game(_node_data):
 	if last_choice.is_empty():
 		SaveManager.delete_save()
 	else:
-		SaveManager.save_game(last_choice.node_id, last_choice.background, last_choice.characters, {}, true)
+		SaveManager.save_game(last_choice.node_id, last_choice.background, last_choice.characters, {}, true, last_choice.get("music", ""))
 	get_tree().change_scene_to_file("res://Scenes/GameOver.tscn")
 	

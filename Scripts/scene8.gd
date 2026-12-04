@@ -7,7 +7,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene3_ue_background": {
 		"type": "background",
 		"background": "",
-		"music": "After the Fight.mp3",
+		"music": "The Fire is Out.mp3",
 		"next": "narration_act3_scene3_ue_0"
 	},
 	
@@ -49,7 +49,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene3_he_background": {
 		"type": "background",
 		"background": "",
-		"music": "After the Fight.mp3",
+		"music": "The Fire is Out.mp3",
 		"next": "narration_act3_scene3_he_0"
 	},
 	
@@ -91,7 +91,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene3_uf_background": {
 		"type": "background",
 		"background": "",
-		"music": "After the Fight.mp3",
+		"music": "The Fire is Out.mp3",
 		"next": "narration_act3_scene3_uf_0"
 	},
 	
@@ -133,7 +133,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene3_hf_background": {
 		"type": "background",
 		"background": "",
-		"music": "After the Fight.mp3",
+		"music": "The Fire is Out.mp3",
 		"next": "narration_act3_scene3_hf_0"
 	},
 	

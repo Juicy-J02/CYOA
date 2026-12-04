@@ -742,6 +742,7 @@ static func get_nodes() -> Dictionary:
 	"act2_scene3_ueb_background_2": {
 		"type": "background",
 		"background": "",
+		"music": "He_s So Soft!.mp3",
 		"next": "act2_scene3_ueb_meet_friends_2"
 	},
 	
@@ -1588,6 +1589,7 @@ static func get_nodes() -> Dictionary:
 	"act2_scene3_heb_background_2": {
 		"type": "background",
 		"background": "",
+		"music": "He_s So Soft!.mp3",
 		"next": "act2_scene3_heb_meet_friends_2"
 	},
 	
@@ -2434,6 +2436,7 @@ static func get_nodes() -> Dictionary:
 	"act2_scene3_ufb_background_2": {
 		"type": "background",
 		"background": "",
+		"music": "He_s So Soft!.mp3",
 		"next": "act2_scene3_ufb_meet_friends_2"
 	},
 	
@@ -3329,6 +3332,7 @@ static func get_nodes() -> Dictionary:
 	"act2_scene3_hfb_background_2": {
 		"type": "background",
 		"background": "",
+		"music": "He_s So Soft!.mp3",
 		"next": "act2_scene3_hfb_meet_friends_2"
 	},
 	

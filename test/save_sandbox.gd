@@ -13,6 +13,7 @@ extends RefCounted
 const FILES := [
 	"user://savegame.cfg",
 	"user://progress.cfg",
+	"user://settings.cfg",
 ]
 const BACKUP_SUFFIX := ".before_tests"
 
@@ -37,6 +38,7 @@ static func restore() -> void:
 			DirAccess.rename_absolute(backup, path)
 	reset_memory()
 	SaveManager.load_progress()
+	VolumeControl.set_volume(VolumeControl.load_volume(), false)
 
 
 # Wipes the test files between tests so each test starts from "never played".

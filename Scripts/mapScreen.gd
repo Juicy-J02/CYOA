@@ -33,6 +33,12 @@ var empty_hint = null  # shown next to Start before anything has been found
 var far_endings = {}   # endings moved outside the map (see move_far_endings_outside)
 
 func _ready():
+	# Same track as the start screen, so it keeps playing when you open the map.
+	MusicManager.play(MusicManager.menu_track)
+	# Keep the counts clear of the volume button in the top-right corner.
+	var gap = Control.new()
+	gap.custom_minimum_size.x = VolumeControl.reserved_width($Margin.get_theme_constant("margin_right"))
+	$Margin/VBox/Header.add_child(gap)
 	map = StoryMap.build(StoryData.story_data, START_ID)
 	build_cards()
 	update_counts()

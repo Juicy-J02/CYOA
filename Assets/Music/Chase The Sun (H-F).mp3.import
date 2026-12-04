@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ca21btttbql6a"
+path="res://.godot/imported/Chase The Sun (H-F).mp3-aa27312de4aa73084b81d1d3f7f17143.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/Chase The Sun (H-F).mp3"
+dest_files=["res://.godot/imported/Chase The Sun (H-F).mp3-aa27312de4aa73084b81d1d3f7f17143.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

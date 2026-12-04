@@ -100,12 +100,35 @@ func test_every_next_points_to_an_existing_node():
 	assert_true(problems.is_empty(), H.report(problems))
 
 
-func test_every_choice_has_at_least_two_options():
+# Single-button prompts ("Go through the portal", "Fight the Dragon"...) are allowed for now,
+# since the script uses them on purpose. To require real choices again, set this to 2.
+const MIN_CHOICE_OPTIONS := 1
+
+
+func test_every_choice_has_enough_options():
+	var problems := []
+	var single := []
+	for id in nodes:
+		var node: Dictionary = nodes[id]
+		if node.get("type") != "choice":
+			continue
+		var count: int = node.get("choices", []).size()
+		if count < MIN_CHOICE_OPTIONS:
+			problems.append("%s: only %d option(s)" % [id, count])
+		if count == 1:
+			single.append(id)
+	if not single.is_empty():
+		gut.p("Single-button prompts (allowed for now): %d" % single.size())
+	assert_true(problems.is_empty(), H.report(problems))
+
+
+func test_no_choice_is_empty():
+	# A choice with no buttons would leave the player stuck, whatever the rule above says.
 	var problems := []
 	for id in nodes:
 		var node: Dictionary = nodes[id]
-		if node.get("type") == "choice" and node.get("choices", []).size() < 2:
-			problems.append("%s: only %d option(s)" % [id, node.get("choices", []).size()])
+		if node.get("type") == "choice" and node.get("choices", []).is_empty():
+			problems.append("%s has no options" % id)
 	assert_true(problems.is_empty(), H.report(problems))
 
 

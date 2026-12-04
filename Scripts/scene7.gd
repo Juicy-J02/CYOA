@@ -8,7 +8,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ueo_background": {
 		"type": "background",
 		"background": "",
-		"music": "The Fight (U->E).mp3",
+		"music": "Slay The Dragon (U-E).mp3",
 		"next": "act3_scene1_ueo_meet_friends"
 	},
 	
@@ -209,7 +209,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_ueb_background": {
 		"type": "background",
 		"background": "",
-		"music": "The Chase (U->E).mp3",
+		"music": "Chase The Sun (U-E).mp3",
 		"next": "act3_scene2_ueb_meet_friends"
 	},
 	
@@ -411,7 +411,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_heo_background": {
 		"type": "background",
 		"background": "",
-		"music": "The Fight (H->E).mp3",
+		"music": "Slay The Dragon (H-E).mp3",
 		"next": "act3_scene1_heo_meet_friends"
 	},
 	
@@ -612,7 +612,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_heb_background": {
 		"type": "background",
 		"background": "",
-		"music": "The Chase (H->E).mp3",
+		"music": "Chase The Sun (H-E).mp3",
 		"next": "act3_scene2_heb_meet_friends"
 	},
 	
@@ -807,7 +807,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_ufo_background": {
 		"type": "background",
 		"background": "",
-		"music": "The Fight (U->F).mp3",
+		"music": "Slay The Dragon (U-F).mp3",
 		"next": "act3_scene1_ufo_meet_friends"
 	},
 	
@@ -1008,7 +1008,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_ufb_background": {
 		"type": "background",
 		"background": "",
-		"music": "The Chase (U->F).mp3",
+		"music": "Chase The Sun (U-F).mp3",
 		"next": "act3_scene2_ufb_meet_friends"
 	},
 	
@@ -1203,7 +1203,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene1_hfo_background": {
 		"type": "background",
 		"background": "",
-		"music": "The Fight (H->F).mp3",
+		"music": "Slay The Dragon (H-F).mp3",
 		"next": "act3_scene1_hfo_meet_friends"
 	},
 	
@@ -1404,7 +1404,7 @@ static func get_nodes() -> Dictionary:
 	"act3_scene2_hfb_background": {
 		"type": "background",
 		"background": "",
-		"music": "The Chase (H->F).mp3",
+		"music": "Chase The Sun (H-F).mp3",
 		"next": "act3_scene2_hfb_meet_friends"
 	},
 	

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://t4p2anrsgwqn"
+path="res://.godot/imported/The Bow.mp3-02e95af957831f795e10f268f35912d2.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/The Bow.mp3"
+dest_files=["res://.godot/imported/The Bow.mp3-02e95af957831f795e10f268f35912d2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
